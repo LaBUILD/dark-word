@@ -1,7 +1,7 @@
 :root { color-scheme: dark; }
 body { width: 230px; margin: 0; padding: 14px; background: #14151f; color: #f4f4f6; font: 14px system-ui, sans-serif; }
 header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-header img { width: 28px; height: 28px; }
+header img { width: 32px; height: 32px; margin: -2px; }
 h1 { font-size: 16px; margin: 0; }
 label { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; cursor: pointer; }
 label.all { border-bottom: 1px solid #3a3d4d; font-weight: 600; }
