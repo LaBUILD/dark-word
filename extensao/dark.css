@@ -1,0 +1,121 @@
+/* Tudo aqui só vale quando o Dark Word está ligado (classe dark-word). */
+html.dark-word { color-scheme: dark; }
+
+/* Estrutura comum */
+html.dark-word,
+html.dark-word body,
+html.dark-word .pz-header,
+html.dark-word .pz-nav,
+html.dark-word .pz-nav__toolbar,
+html.dark-word .pz-section,
+html.dark-word .pz-game-title-bar,
+html.dark-word .pz-game-toolbar,
+html.dark-word #pz-game-root,
+html.dark-word .pz-footer,
+html.dark-word .pz-nav-drawer,
+html.dark-word .pz-nav-drawer__account {
+  background-color: #121212 !important;
+  color: #f8f8f8 !important;
+}
+html.dark-word .pz-game-title-bar *,
+html.dark-word .pz-game-toolbar *,
+html.dark-word .pz-footer * { color: #f8f8f8 !important; }
+html.dark-word .pz-nav__hamburger-inner,
+html.dark-word .pz-nav__logo { filter: invert(1) hue-rotate(180deg); }
+
+/* Telas de abertura (Wordle e Spelling Bee) */
+html.dark-word [class*="_moment_"],
+html.dark-word [class*="Welcome-module_contentWelcome_"] {
+  background-color: #121212 !important;
+}
+html.dark-word :is([class*="_momentContainer_"], [class*="Welcome-module_contentWelcomeContainer"]) :is(h1, h2, h3, p, div, span) { color: #f8f8f8 !important; }
+html.dark-word [class*="_momentButton_"] {
+  background-color: transparent !important;
+  border: 1px solid #818384 !important;
+  color: #f8f8f8 !important;
+}
+html.dark-word [class*="_momentButton_"][class*="_primary_"] {
+  background-color: #f8f8f8 !important;
+  color: #121212 !important;
+}
+html.dark-word [class*="_moment_"] [class*="Banner-module"] {
+  background-color: #222 !important;
+  color: #f8f8f8 !important;
+}
+/* Ícone do Wordle tem traço preto: invertido para aparecer no fundo escuro */
+html.dark-word [class*="Welcome-module_icon"] { filter: invert(1) hue-rotate(180deg); }
+html.dark-word [class*="_moment_"] [class*="Banner-module_arrow"] {
+  border: 0 !important;
+  background-color: transparent !important;
+  filter: invert(1);
+}
+
+/* Spelling Bee: página de arquivo (/hub) */
+html.dark-word.dw-bee [class*="Layout-module_outerWrapper"] {
+  background: #121212 !important;
+}
+html.dark-word.dw-bee [class*="Layout-module_outerWrapper"] :is(h1, h2, h3, p, div) {
+  color: #f8f8f8 !important;
+}
+/* Cartões em amarelo apagado, com texto claro */
+html.dark-word.dw-bee :is([class*="HeroCard-module_heroCard_"], [class*="PastPuzzleCard-module_puzzleCardWrapper"]) {
+  background-color: #766610 !important;
+}
+html.dark-word.dw-bee :is([class*="HeroCard-module_heroCard_"], [class*="PastPuzzleCard-module_puzzleCardWrapper"]) * {
+  color: #fff !important;
+}
+
+
+/* Tela de anúncio antes do jogo (o anúncio em si mantém as cores dele) */
+html.dark-word [class*="AdMoment-module"],
+html.dark-word [class*="AdInterstitial-module"],
+html.dark-word [class*="Skip-module"] {
+  background-color: #121212 !important;
+  color: #f8f8f8 !important;
+}
+
+/* Spelling Bee: tela de corte "Subscribe to keep playing" (aparece depois de acertar palavras) */
+html.dark-word .pz-game-field:has([class*="MomentCongratsCutoff-module"]),
+html.dark-word [class*="_moment_"]:has([class*="MomentCongratsCutoff-module"]),
+html.dark-word [class*="MomentCongratsCutoff-module"],
+html.dark-word [class*="MomentCongratsCutoff-module"] > div {
+  background-color: #121212 !important;
+  color: #f8f8f8 !important;
+}
+html.dark-word [class*="MomentCongratsCutoff-module"] :is(h1, h2, h3, p, div, span, td, a) {
+  color: #f8f8f8 !important;
+}
+/* Escala de ranks: trilho cinza dos ranks ainda não alcançados fica escuro */
+html.dark-word [class*="MomentCongratsCutoff-module"] tr:has(~ tr > td > span) > td:first-child div {
+  background-color: #3a3a3c !important;
+}
+/* Rank atual (pílula amarela): texto escuro para ler sobre o amarelo */
+html.dark-word [class*="MomentCongratsCutoff-module"] tr:has(> td > span),
+html.dark-word [class*="MomentCongratsCutoff-module"] tr:has(> td > span) * {
+  color: #121212 !important;
+}
+/* Botões: "75% off" claro, "View all games" contornado */
+html.dark-word [class*="MomentCongratsCutoff-module"] button {
+  background-color: transparent !important;
+  border: 1px solid #818384 !important;
+  color: #f8f8f8 !important;
+}
+html.dark-word [class*="MomentCongratsCutoff-module"] button:first-child {
+  background-color: #f8f8f8 !important;
+  border-color: #f8f8f8 !important;
+  color: #121212 !important;
+}
+/* Cartão "Try bonus puzzles" */
+html.dark-word [class*="BonusHubPromoCTA-module_card"] {
+  background-color: #222 !important;
+  border-color: #3a3a3c !important;
+}
+html.dark-word [class*="BonusHubPromoCTA-module_card"] * { color: #f8f8f8 !important; }
+html.dark-word [class*="BonusHubPromoCTA-module_chevron"] { filter: invert(1); }
+/* Degradê que esfuma a escala de ranks: de branco para o fundo escuro */
+html.dark-word [class*="MomentCongratsCutoff-module"] div:has(> table)::before {
+  background-image: linear-gradient(0deg, rgba(18, 18, 18, 0) 0%, #121212 100%) !important;
+}
+html.dark-word [class*="MomentCongratsCutoff-module"] div:has(> table)::after {
+  background-image: linear-gradient(180deg, rgba(18, 18, 18, 0) 0%, #121212 100%) !important;
+}
